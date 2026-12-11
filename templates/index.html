@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Detector Fraudă Marketplace</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding: 40px; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 420px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        label { display: block; margin-top: 12px; font-weight: bold; color: #444; }
+        input, select, textarea { width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 20px; background: #0066cc; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #004c99; }
+        .rezultat { margin-top: 20px; padding: 15px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 17px; }
+        .frauda { color: red; border: 2px solid red; }
+        .normal { color: green; border: 2px solid green; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>🔍 Verificare Anunț OLX / eMAG</h2>
+    <form action="/predict" method="POST">
+        <label>Categorie produs:</label>
+        <select name="categorie_cod">
+            <option value="0">Telefoane</option>
+            <option value="1">Electrocasnice</option>
+            <option value="2">Laptopuri</option>
+            <option value="3">Console</option>
+            <option value="4">Audio</option>
+        </select>
+
+        <label>Preț anunț (lei):</label>
+        <input type="number" step="1" name="pret" placeholder="ex: 600" required>
+
+        <label>Vechime cont vânzător (zile):</label>
+        <input type="number" step="1" name="vechime_cont" placeholder="ex: 2" required>
+
+        <label>Număr imagini în anunț:</label>
+        <input type="number" step="1" name="nr_imagini" placeholder="ex: 2" required>
+
+        <label>Descrierea anunțului:</label>
+        <textarea name="descriere" rows="3" placeholder="ex: Urgenta, doar whatsapp si avans..." required></textarea>
+
+        <label>Descriere suspectă de copy-paste?</label>
+        <select name="text_copiat">
+            <option value="0">Nu (text original)</option>
+            <option value="1">Da (text generic / copiat)</option>
+        </select>
+
+        <button type="submit">Verifică anunțul</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="rezultat {{ culoare }}">           
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
